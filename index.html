@@ -183,7 +183,7 @@ body:has(#resume[open])>*:not(#resume),.dialogbar{display:none!important}
 <footer id="contact"><div class="wrap"><h2>Get in touch<span>.</span></h2><p>Have a role in mind or a question about my work?</p><a class="primary" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/jasper-chan-74b81623a/">Connect on LinkedIn <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 <div class="foot"><span>© 2026 Jasper Chan</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/JasperC8">GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="top" href="#top">Back to top <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div></footer>
 <dialog id="resume" aria-label="Jasper Chan’s public CV"><div class="dialogbar"><button id="print">Print / Save PDF <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M13 2v6h6M9 12h6M9 16h5"/></svg></button><button class="close" aria-label="Close CV"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><article class="resume">
-<h1>Jasper Chan</h1><p>Brisbane, Queensland · <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/jasper-chan-74b81623a/">LinkedIn</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/JasperC8">github.com/JasperC8</a></p>
+<h1>Jasper Chan</h1><p>Brisbane, Queensland · <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/jasper-chan-74b81623a/">LinkedIn</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/JasperC8">github.com/JasperC8</a> · <a target="_blank" rel="noopener noreferrer" href="https://jasperc8.github.io/">jasperc8.github.io</a></p>
 <p>QUT Master of Information Technology graduate specialising in cyber security. I build Python tools to investigate security events and develop web applications for information retrieval and access control.</p>
 <h2>Education</h2>
 <h3>Queensland University of Technology</h3>
@@ -305,6 +305,17 @@ document.querySelectorAll('dialog').forEach(d=>{
   };
 });
 el('print').onclick=()=>window.print();
+function openLinkedCV(){
+  if(location.hash==='#cv' && !el('resume').open){
+    el('resume').showModal();
+    el('resume').scrollTop=0;
+  }
+}
+el('resume').addEventListener('close',()=>{
+  if(location.hash==='#cv')history.replaceState(null,'',location.pathname+location.search);
+});
+window.addEventListener('hashchange',openLinkedCV);
+openLinkedCV();
 // A moving score of layered curves, drawn locally at up to 30 frames per second.
 (function signal(){
   const canvas=el('wave'), ctx=canvas.getContext('2d'), toggle=el('motion');
