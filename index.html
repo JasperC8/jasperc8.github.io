@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070c17">
+<meta name="description" content="Jasper Chan, a Brisbane-based QUT cybersecurity graduate. Explore six interactive security tools, an AI retrieval project and a full-stack e-prescription app.">
+<title>Jasper Chan — Cybersecurity &amp; AI Automation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2054%2036%22%20width%3D%2254%22%20height%3D%2236%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20stroke%3D%22%23719bff%22%20stroke-width%3D%226%22%20d%3D%22M4%2018a13%2013%200%200%200%2026%200V5H16%22%2F%3E%3Cpath%20stroke%3D%22%236193ff%22%20stroke-width%3D%226%22%20d%3D%22M50%209a13.2%2013.2%200%201%200%200%2018%22%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#070c17;--surface:#0e1626;--fg:#f4f7ff;--blue:#81a9ff;--dim:#aab8ce;--line:#243047;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:var(--ink);color:var(--fg);font:16px/1.6 "Inter","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}p{color:var(--dim)}h1,h2,h3{line-height:1.1;letter-spacing:-.045em}
+a,button{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;color:inherit;font:inherit;font-weight:500;border:0;cursor:pointer;background:none;padding:0;transition:color .2s,background .2s,border-color .2s,transform .25s}
+a:hover,button:hover{color:var(--blue)}
+:focus-visible{outline:3px solid #93d9ff;outline-offset:5px}
+[hidden]{display:none!important}
+::selection{background:#3762be;color:white}
+.skip{position:fixed;z-index:12;top:-90px;left:16px;background:var(--ink);padding:12px}.skip:focus{top:12px}
+.ico{width:1.18em;height:1.18em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(86%,1192px);margin-inline:auto}
+header{position:relative;z-index:3;background:#080e1b;border-bottom:1px solid #192438}
+.bar,.section-heading,.eyebrow,.dialogbar,.foot{display:flex;align-items:center}
+.bar{height:82px;gap:clamp(28px,4vw,66px);font-size:15px}
+.logo{margin-right:auto}.logo svg{width:48px}
+nav{display:flex;gap:clamp(22px,3vw,46px);color:#ccd5e5}
+.contact,.actions button,.primary,#print{padding:0 22px;height:50px;border:1px solid #394760;border-radius:8px;font-size:15px;font-weight:600}
+.contact{height:41px;padding:0 16px;font-size:14px}.contact .ico{color:var(--blue)}
+.menu{display:none}
+.hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 77% 52%,#102c61 0,transparent 51%),linear-gradient(100deg,#070c17 25%,#091427 87%);overflow:hidden;border-bottom:1px solid var(--line)}
+#visual{position:absolute;inset:0 -2% 0 31%;z-index:-1;mask-image:linear-gradient(to right,transparent,#000 28%)}
+canvas{width:100%;height:100%;display:block}
+.hero-inner{display:flex;align-items:center;min-height:clamp(565px,73vh,810px);position:relative;padding:78px 0 80px}
+.copy{width:62%}
+.status{display:flex;align-items:center;gap:13px;font-size:14px;color:#d1dcf0;font-weight:500}
+.status b{width:8px;height:8px;background:#56e6ae;box-shadow:0 0 0 5px #47d59714,0 0 16px #53ebb367;border-radius:100%;margin-left:4px}
+.status span{width:1px;height:14px;background:#425673}
+.hero h1{letter-spacing:-.077em;margin:24px 0 12px -0.052em;font-size:clamp(70px,8.55vw,120px);line-height:1;font-weight:700}
+.hero h1 span,footer h2 span{color:#6596ff}
+.specialty{font-size:clamp(23px,2.3vw,33px);letter-spacing:-.038em;line-height:1.25;color:#a1c0ff;font-weight:500}
+.bio{font-size:clamp(17px,1.35vw,19px);max-width:min(470px,82%);margin-top:21px;line-height:1.6;color:#bbc9df}
+.actions,.social{display:flex;align-items:center;gap:14px}
+.actions{margin-top:32px}
+.primary{background:#3363e6;color:#fff;border-color:#5485ff;box-shadow:inset 0 1px #89adff40,0 6px 22px #1644bb22;gap:16px}
+.primary:hover{background:#4173fb;color:white;transform:translateY(-2px)}
+.actions button{background:#0b1425aa}.actions button:hover,.contact:hover,#print:hover{border-color:var(--blue)}
+.social{margin-top:29px;gap:24px;color:#b6c5db;font-size:14px}
+.social .ico{width:18px;height:18px}
+#motion,.close{border-radius:50%;height:38px;width:38px;border:1px solid #455678;background:#0b1526bd}
+#motion{position:absolute;bottom:31px;right:0;font-size:14px;color:#d5e3ff}
+#motion .ico{stroke-width:2.6}
+.section{padding:78px 0 88px}
+.section+.section{border-top:1px solid var(--line)}
+.section-heading,.eyebrow{justify-content:space-between;gap:20px}
+.section-heading{margin-bottom:33px}
+.section-heading:before{content:'';height:1px;background:var(--line);flex:1;order:1}
+.kicker,small,.tools{font:13px/1.6 var(--mono);color:var(--blue)}
+.kicker{order:2;color:#91a1bc}
+h2{font-size:clamp(36px,3.8vw,55px);font-weight:600;letter-spacing:-.055em}
+h3{font-size:clamp(24px,2.05vw,30px);font-weight:600;line-height:1.22}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.projects article,.lab{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.projects article{display:flex;flex-direction:column;transition:border-color .2s}
+.projects article:hover{border-color:#4e6c95}
+.picture{overflow:hidden}.art{display:block;width:100%;transition:transform .5s}
+.projects article:hover .art{transform:scale(1.04)}
+.desc{padding:clamp(22px,2.3vw,36px);display:flex;flex:1;flex-direction:column;align-items:flex-start}
+small{text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:600}
+.desc h3{margin:10px 0 12px}
+.desc p{margin-bottom:22px}
+.tools{color:#afc0da;font-size:13px;margin-top:auto}
+.desc button,.inline{color:#a3c1ff;margin-top:25px;gap:12px;font-size:15px;font-weight:600}
+.desc button:hover,.inline:hover{color:white}
+.lede{font-size:18px;max-width:660px;margin:-10px 0 34px}
+.lab{display:grid;grid-template-columns:31% 1fr}
+.selectors{padding:18px 12px;background:#0a1220;border-right:1px solid var(--line)}
+.selectors button{color:#c2cee1;display:flex;justify-content:flex-start;gap:14px;text-align:left;width:100%;padding:17px 14px;border-radius:8px;font-size:15px}
+.selectors button span{color:#899cbb;font:12px var(--mono)}
+.selectors button[aria-pressed=true]{background:#193462;color:#fff}
+.selectors button[aria-pressed=true] span{color:#92bdff}
+.selectors button:hover{background:#1a2941}
+.experiment{padding:32px clamp(23px,3.2vw,54px);min-width:0}
+.eyebrow a{font-size:14px;color:#cedefe}
+.experiment h3{margin:22px 0 10px}
+#control{margin:22px 0 19px}
+#control label{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:15px}
+output{color:#aecaff;font-weight:bold}
+input,select{accent-color:#6091ff;cursor:pointer}
+input[type=range]{width:100%;margin:14px 0 0}
+select{background:#101e33;color:white;border:1px solid #51617d;border-radius:7px;padding:10px;font:inherit;max-width:100%}
+#result{background:#091220;border-left:3px solid #7ddaca;border-radius:0 8px 8px 0;padding:16px 20px}
+#result strong{color:#88e2d0;font-size:17px}#result p{font-size:15px;margin-top:4px}
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:11%}
+.statement{font-size:clamp(23px,2vw,31px);line-height:1.35;letter-spacing:-.033em;color:#eaf1ff}
+.about div:first-child>p+p{margin-top:18px}
+.profile small{display:block;margin-bottom:10px}.profile small:not(:first-child){margin-top:29px}
+.profile h3{font-size:19px;letter-spacing:-.02em;margin:16px 0 5px}
+footer{padding:80px 0 30px;border-top:1px solid var(--line);background:radial-gradient(ellipse at 90% 140%,#193368,transparent 66%),#0a1222}
+footer h2{font-size:clamp(48px,6vw,86px)}
+footer p{margin:15px 0 28px;font-size:18px}
+.foot{border-top:1px solid #2a3a58;margin-top:72px;padding-top:28px;gap:28px;color:#b3c3da;font-size:14px}
+.top{margin-left:auto}
+dialog{padding:0;width:min(92%,740px);max-height:88dvh;overflow:auto;background:#101a2c;border:1px solid #344464;color:var(--fg);border-radius:16px}
+dialog::backdrop{background:#030811c9;backdrop-filter:blur(6px)}
+body:has(dialog[open]){overflow:hidden}
+.dialogbar{position:sticky;top:0;justify-content:space-between;background:#101a2c;border-bottom:1px solid #293c58;padding:12px 24px}
+#print{font-size:14px;height:38px;padding:0 16px}
+.story,.resume{padding:clamp(22px,4vw,45px)}
+.story h2{font-size:36px;margin-bottom:15px}.story h3{font-size:21px;margin:26px 0 9px}.story .tools{margin-top:24px}
+.resume{background:#fff;color:#132038;line-height:1.45}.resume h1{font-size:36px}.resume h2{font-size:21px;margin:24px 0 12px;border-bottom:1px solid #b7c5dd;padding-bottom:6px;color:#204da0}.resume h3{font-size:17px;margin-top:13px;letter-spacing:-.02em}.resume p{font-size:15px;margin:6px 0;color:#354056}.resume a{color:#1a50ad;text-decoration:underline}
+@media(max-width:970px){
+.wrap{width:90%}.copy{width:70%}.lab{grid-template-columns:34% 1fr}.selectors button{font-size:14px;gap:8px;padding-inline:8px}#visual{left:36%}.about{gap:6%}
+}
+@media(max-width:760px){
+.bar{height:68px;gap:16px}.logo svg{width:42px}.contact{font-size:13px;height:36px;padding:0 11px}.menu{display:flex;width:36px;height:40px;font-size:21px}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:#0c1526;padding:12px 5%;box-shadow:0 15px 20px #0004}
+nav.open{display:grid;gap:0}nav a{padding:14px 0;justify-content:flex-start;border-top:1px solid var(--line)}
+.hero-inner{padding:52px 0 clamp(245px,59vw,370px);min-height:0}.copy{width:100%}
+.hero h1{font-size:clamp(48px,13.5vw,91px);margin:22px 0 14px}.specialty{font-size:clamp(19px,5.45vw,28px)}
+.status{font-size:13px;gap:10px}.bio{max-width:475px;font-size:16px;margin-top:16px}
+.actions{margin-top:24px;gap:10px}.actions button,.actions .primary{font-size:14px;height:46px;padding:0 15px;gap:8px}.social{margin-top:23px}
+#visual{inset:auto -12% -2% -16%;height:clamp(285px,71vw,435px);mask-image:linear-gradient(transparent,#000 26%)}#motion{bottom:18px}
+.projects,.about,.lab{grid-template-columns:1fr}.about{gap:40px}
+.section{padding:56px 0}.section-heading{margin-bottom:26px;gap:14px}.section-heading h2{font-size:clamp(28px,7.65vw,40px)}.kicker{font-size:11px}
+.selectors{display:grid;grid-template-columns:1fr 1fr;border-right:0;border-bottom:1px solid var(--line);gap:4px;padding:10px}
+.selectors button{padding:9px;font-size:13px}.selectors button span{display:none}
+.experiment{padding:22px}.eyebrow small{font-size:11px}.eyebrow a{font-size:13px}.lede{font-size:16px}
+#control label:has(select){flex-direction:column;align-items:flex-start}select{width:100%}
+.foot{gap:10px;font-size:12px;flex-wrap:wrap}.foot a{gap:4px}footer{padding-top:58px}
+}
+@media(max-width:380px){.actions button,.actions .primary{padding:0 10px;font-size:13px}.selectors button{padding:6px;font-size:12px}.experiment{padding:16px}.status{font-size:12px}.foot span{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+@page{size:A4;margin:15mm}
+@media print{
+body:has(#resume[open]){overflow:visible;background:white;color:black}
+body:has(#resume[open])>*:not(#resume),.dialogbar{display:none!important}
+#resume[open]{position:static;display:block;width:100%;height:auto;max-height:none;max-width:none;border:0;overflow:visible;margin:0;padding:0}
+#resume::backdrop{background:white}.resume{padding:0;line-height:1.32}.resume h1{font-size:23pt}.resume h2{font-size:13pt;margin:12pt 0 5pt;padding-bottom:3pt}.resume h3{font-size:10.5pt;margin-top:7pt}.resume p{font-size:10pt;margin:3pt 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header id="top"><div class="wrap bar"><a class="logo" href="#top" aria-label="Jasper Chan home"><svg viewBox="0 0 54 36" width="54" height="36" fill="none" aria-hidden="true"><path stroke="#719bff" stroke-width="6" d="M4 18a13 13 0 0 0 26 0V5H16"/><path stroke="currentColor" stroke-width="6" d="M50 9a13.2 13.2 0 1 0 0 18"/></svg></a>
+<nav id="menu" aria-label="Main navigation"><a href="#work">Projects</a><a href="#lab">Security lab</a><a href="#about">About</a></nav>
+<a class="contact" href="#contact">Get in touch <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button class="menu" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="content">
+<section class="hero">
+<div id="visual" aria-hidden="true"><canvas id="wave"></canvas></div>
+<div class="wrap hero-inner">
+<div class="copy"><div class="status"><b></b>Open to work <span></span> Brisbane, Australia</div>
+<h1>Jasper Chan<span>.</span></h1>
+<p class="specialty">Cybersecurity &amp; AI automation</p>
+<p class="bio">I’m a QUT graduate building Python tools for security analysts and AI assistants that search internal documents.</p>
+<div class="actions"><a href="#work" class="primary">Explore projects <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><button data-open="resume"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M13 2v6h6M9 12h6M9 16h5"/></svg>View CV</button></div>
+<div class="social"><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/jasper-chan-74b81623a/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h3v12H3zM10 9h3v1.8a4.5 4.5 0 0 1 8 3V21h-3v-6.5c0-3.8-5-3.8-5 0V21h-3z M6 4.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg>LinkedIn</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/JasperC8"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-3c-4 1-4-2-6-2m12 5v-4c0-1-.3-1.5-.9-2 3.1-.35 6.5-1.55 6.5-7a5.4 5.4 0 0 0-1.5-3.8A5 5 0 0 0 19 1.7S17.7 1.3 15 3a13 13 0 0 0-6 0C6.3 1.3 5 1.7 5 1.7a5 5 0 0 0-.1 3.5A5.4 5.4 0 0 0 3.4 9c0 5.45 3.4 6.65 6.5 7-.6.5-.9 1-.9 2v1"/></svg>GitHub</a></div></div>
+<button id="motion" aria-label="Pause animation" title="Pause animation" hidden><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+</section>
+<section class="wrap section" id="work">
+<div class="section-heading"><h2>Selected projects</h2><span class="kicker">01 / 03</span></div>
+<div class="projects"><article><div class="picture"><svg aria-hidden="true" class="art" viewBox="0 0 560 240" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="ga"><stop stop-color="#162f69"/><stop offset="1" stop-color="#101e41"/></radialGradient><pattern id="pa" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#8bb0ff" opacity=".24"/></pattern></defs><rect width="560" height="240" fill="url(#ga)"/><rect width="560" height="240" fill="url(#pa)"/><path d="M6 42 H72 Q122 42 170 120 T282 120" stroke="#8bb0ff" opacity=".45" stroke-dasharray="3 5"/><circle cx="40" cy="42" r="3" fill="#8bb0ff"/><path d="M6 68 H72 Q122 68 170 120 T282 120" stroke="#8bb0ff" opacity=".45" stroke-dasharray="3 5"/><circle cx="58" cy="68" r="3" fill="#8bb0ff"/><path d="M6 94 H72 Q122 94 170 120 T282 120" stroke="#8bb0ff" opacity=".45" stroke-dasharray="3 5"/><circle cx="76" cy="94" r="3" fill="#8bb0ff"/><path d="M6 120 H72 Q122 120 170 120 T282 120" stroke="#8bb0ff" opacity=".45" stroke-dasharray="3 5"/><circle cx="40" cy="120" r="3" fill="#8bb0ff"/><path d="M6 146 H72 Q122 146 170 120 T282 120" stroke="#8bb0ff" opacity=".45" stroke-dasharray="3 5"/><circle cx="58" cy="146" r="3" fill="#8bb0ff"/><path d="M6 172 H72 Q122 172 170 120 T282 120" stroke="#8bb0ff" opacity=".45" stroke-dasharray="3 5"/><circle cx="76" cy="172" r="3" fill="#8bb0ff"/><path d="M6 198 H72 Q122 198 170 120 T282 120" stroke="#8bb0ff" opacity=".45" stroke-dasharray="3 5"/><circle cx="40" cy="198" r="3" fill="#8bb0ff"/><g transform="translate(162 54) skewY(9)"><rect width="106" height="129" rx="9" fill="#101e41" stroke="#8bb0ff" stroke-width="1.5"/><path d="M17 25h34 M17 48h71 M17 61h57 M17 74h64 M17 87h51 M17 100h28" stroke="#d6e5ff" stroke-width="4"/></g><g transform="translate(179 47) skewY(9)"><rect width="106" height="129" rx="9" fill="#101e41" stroke="#8bb0ff" stroke-width="1.5"/><path d="M17 25h34 M17 48h71 M17 61h57 M17 74h64 M17 87h51 M17 100h28" stroke="#d6e5ff" stroke-width="4"/></g><g transform="translate(196 40) skewY(9)"><rect width="106" height="129" rx="9" fill="#101e41" stroke="#8bb0ff" stroke-width="1.5"/><path d="M17 25h34 M17 48h71 M17 61h57 M17 74h64 M17 87h51 M17 100h28" stroke="#d6e5ff" stroke-width="4"/></g><g transform="translate(213 33) skewY(9)"><rect width="106" height="129" rx="9" fill="#265bda" stroke="#8bb0ff" stroke-width="1.5"/><path d="M17 25h34 M17 48h71 M17 61h57 M17 74h64 M17 87h51 M17 100h28" stroke="#d6e5ff" stroke-width="4"/></g><path d="M319 118h165" stroke="#8bb0ff" stroke-dasharray="4 5"/><g transform="translate(346 77)"><path d="M0 10Q0 0 10 0H108Q118 0 118 10V60Q118 70 108 70H36L16 88V70H10Q0 70 0 60Z" fill="#d9e7ff" stroke="#fff"/><path d="M20 23h79M20 35h62M20 47h28" stroke="#295acd" stroke-width="4"/></g></svg></div><div class="desc"><small>AI & retrieval</small><h3>Internal knowledge chatbot</h3><p>How can land officers check the source behind an answer? Our QUT team built a search assistant for Queensland Government staff.</p><div class="tools">Supabase · pgvector · n8n</div><button data-open="case0" aria-label="Read about Internal knowledge chatbot">Read case study <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></article><article><div class="picture"><svg aria-hidden="true" class="art" viewBox="0 0 560 240" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gb"><stop stop-color="#0e4545"/><stop offset="1" stop-color="#0a2a2d"/></radialGradient><pattern id="pb" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#70e5cb" opacity=".24"/></pattern></defs><rect width="560" height="240" fill="url(#gb)"/><rect width="560" height="240" fill="url(#pb)"/><path d="M0 126H55l14-19 12 39 13-77 15 98 16-41H560" stroke="#70e5cb" opacity=".65" stroke-width="2"/><rect x="164" y="52" width="146" height="166" rx="12" fill="#0a2a2d" stroke="#70e5cb"/><rect x="175" y="46" width="146" height="166" rx="12" fill="#0a2a2d" stroke="#70e5cb"/><rect x="186" y="40" width="146" height="166" rx="12" fill="#0a2a2d" stroke="#70e5cb"/><rect x="197" y="34" width="146" height="166" rx="12" fill="#124743" stroke="#70e5cb"/><path d="M225 63v34m-17-17h34" stroke="#95ffe1" stroke-width="10"/><path d="M263 73h55m-55 13h37M217 119h98m-98 15h68m-68 15h87m-87 17h36" stroke="#7bd3c2" stroke-width="4"/><g transform="translate(358 139) rotate(38)"><rect x="-31" y="-62" width="62" height="124" rx="31" stroke="#b1ffe7" stroke-width="2" fill="#148c80"/><path d="M-31 0h62v31a31 31 0 0 1-62 0z" fill="#c7fdf0"/><path d="M-18 -26v-9q1-10 11-13" stroke="#96f2dc" stroke-width="6" stroke-linecap="round"/></g></svg></div><div class="desc"><small>Full-stack development</small><h3>E-prescription system</h3><p>A web application that separates the work of issuing a prescription from the work of dispensing medication.</p><div class="tools">React · Node.js · Express · MongoDB</div><button data-open="case1" aria-label="Read about E-prescription system">Read case study <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></article></div>
+</section>
+<section class="wrap section" id="lab"><div class="section-heading"><h2>Security lab</h2><span class="kicker">02 / 03</span></div>
+<p class="lede">Six Python tools for reviewing security events. Try a simplified rule with fictional data here, or open the full code on GitHub.</p>
+<div class="lab"><div class="selectors" role="group" aria-label="Select a security tool" id="choices"></div>
+<div class="experiment"><div class="eyebrow"><small>Interactive demo</small><a id="source" target="_blank" rel="noopener noreferrer" href="https://github.com/JasperC8">View code <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<h3 id="labtitle"></h3><p id="question"></p><div id="control"></div><div id="result" aria-live="polite" aria-atomic="true"></div></div></div>
+<noscript>Enable JavaScript for the demos or <a target="_blank" rel="noopener noreferrer" href="https://github.com/JasperC8">browse the projects on GitHub</a>.</noscript>
+</section>
+<section class="wrap section" id="about"><div class="section-heading"><h2>About me</h2><span class="kicker">03 / 03</span></div>
+<div class="about"><div><p class="statement">My first degree was in music and sound. Now I spend much of my time looking for patterns in security logs.</p>
+<p>I’m based in Brisbane and recently completed my Master of Information Technology, specialising in cyber security at QUT. I’m interested in graduate roles in security operations, IT support and automation.</p>
+<p>In a university phishing simulation, I studied how people responded to suspicious messages and developed incident response recommendations. That experience informs how I present alerts in my own tools.</p>
+<button class="inline" data-open="resume">View full CV <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+<div class="profile"><small>Education</small>
+<h3>Master of Information Technology</h3><p>Cyber Security · QUT · 2026</p>
+<h3>Bachelor of Creative Industries</h3><p>Music and Sound · QUT · 2024</p>
+<small>Tools I use</small><p>Python, Linux, Wireshark, React, Node.js, MongoDB, Supabase, pgvector and n8n</p>
+<small>Languages</small><p>English, Cantonese and Mandarin</p></div></div></section>
+</main>
+<footer id="contact"><div class="wrap"><h2>Get in touch<span>.</span></h2><p>Have a role in mind or a question about my work?</p><a class="primary" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/jasper-chan-74b81623a/">Connect on LinkedIn <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<div class="foot"><span>© 2026 Jasper Chan</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/JasperC8">GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="top" href="#top">Back to top <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></div></footer>
+<dialog id="resume" aria-label="Jasper Chan’s public CV"><div class="dialogbar"><button id="print">Print / Save PDF <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M13 2v6h6M9 12h6M9 16h5"/></svg></button><button class="close" aria-label="Close CV"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><article class="resume">
+<h1>Jasper Chan</h1><p>Brisbane, Queensland · <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/jasper-chan-74b81623a/">LinkedIn</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/JasperC8">github.com/JasperC8</a></p>
+<p>QUT Master of Information Technology graduate specialising in cyber security. I build Python tools to investigate security events and develop web applications for information retrieval and access control.</p>
+<h2>Education</h2>
+<h3>Queensland University of Technology</h3>
+<p>Master of Information Technology (Cyber Security) · 2026<br>Bachelor of Creative Industries (Music and Sound) · 2024</p>
+<h2>Project experience</h2>
+<h3>Internal knowledge retrieval chatbot · QUT industry team</h3><p>Built a Supabase backend with pgvector for document search. Automated ingestion and retrieval in n8n and wrote prompts to ground answers in source passages and flag gaps in coverage.</p>
+<h3>Security automation · Python</h3><p>Developed six offline tools for investigating suspicious sign-ins, email, file changes, network indicators, privilege changes and inactive accounts. Wrote test cases using fictional records and configured GitHub Actions for five projects.</p>
+<h3>E-prescription management · QUT</h3><p>Developed a React, Node.js, Express and MongoDB application with separate workflows for issuing and dispensing prescriptions.</p>
+<h3>Phishing simulation · QUT</h3><p>Designed simulated campaigns, analysed human factors affecting susceptibility and recommended incident response steps.</p>
+<h2>Experience</h2>
+<h3>Newbee Tyre · Delivery Driver / Warehouse Assistant</h3><p>June – December 2026 · Checked orders and paperwork, organised warehouse stock and delivered orders.</p>
+<h3>QUT Hong Kong Students’ Association · Event Team</h3><p>February – July 2023 · Helped plan and promote events, set up venues and assist attendees.</p>
+<h2>Skills &amp; languages</h2><p>Python, Linux, Wireshark, JavaScript, React, Node.js, Express, MongoDB, Supabase, pgvector, n8n, retrieval-augmented generation and prompt engineering.</p><p>English, Cantonese and Mandarin.</p>
+</article></dialog>
+<dialog id="case0" aria-label="Internal knowledge chatbot"><div class="dialogbar"><small>AI & retrieval</small><button class="close" aria-label="Close case study"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="story"><h2>Internal knowledge chatbot</h2><p>How can land officers check the source behind an answer? Our QUT team built a search assistant for Queensland Government staff.</p><h3>Implementation</h3><p>I built the Supabase backend with pgvector. It stores numerical representations of text passages so a question can retrieve passages with similar meaning. I used n8n to automate document ingestion, retrieval and response generation.</p><h3>What happens when evidence is missing?</h3><p>I wrote prompt instructions asking the model to use retrieved passages and say when they did not cover a question. That gave the reader a reason to check the original documents. The project used internal material, so I’ve kept the documents and workflow private.</p><div class="tools">Supabase · pgvector · n8n</div></div></dialog><dialog id="case1" aria-label="E-prescription system"><div class="dialogbar"><small>Full-stack development</small><button class="close" aria-label="Close case study"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="story"><h2>E-prescription system</h2><p>A web application that separates the work of issuing a prescription from the work of dispensing medication.</p><h3>Implementation</h3><p>I built a React interface and an Express API backed by MongoDB. The application uses separate roles for doctors and pharmacy staff. A doctor issues a prescription and a pharmacy records when it is dispensed.</p><h3>Where should the permission check happen?</h3><p>The interface shows the actions for each role. The API checks permissions too, because hiding a button alone cannot enforce access. I tested the issue and dispense workflow locally as part of this university project.</p><div class="tools">React · Node.js · Express · MongoDB</div></div></dialog>
+<script>
+const tools = [
+  {
+    name:'Login triage', repo:'login-triage', title:'Which sign-ins need review?',
+    prompt:'Ava had five failures followed by a success. Kai had six failures. Mia had three failures and then signed in. Each burst lasted at most five minutes.',
+    label:'Failures in five minutes', range:[2,7,5],
+    assess(n) {
+      const users = [['Ava',5,true],['Mia',3,true],['Kai',6,false]].filter(row=>row[1]>=n);
+      const count = users.length;
+      return [count + (count===1?' alert':' alerts'), count ? users.map(([user, ,success])=>user + (success?' signed in after failures.':' had repeated failures.')).join(' ') : 'No account met the threshold. Raising it can hide suspicious sign-ins.'];
+    }
+  },
+  {
+    name:'Phishing email', repo:'phishing-email-analyser', title:'Would you trust this invoice?',
+    prompt:'An urgent invoice comes from store.example. Each extra warning changes the priority. A warning alone cannot tell us who sent it.',
+    label:'Email evidence', options:['Urgent subject only','Add a different reply domain','Add an external link too'], initial:2,
+    assess(n) {return [n===2?'High priority':'Review', (n+1)+(n===0?' warning. ':' warnings. ')+'Confirm the invoice with the supplier through a known contact.'];}
+  },
+  {
+    name:'File integrity', repo:'file-integrity-monitor', title:'Has the policy file changed?',
+    prompt:'A baseline records the SHA-256 fingerprint of each file. Choose what the next scan finds for policy.txt.',
+    label:'Observed state', options:['Same file contents','Different contents','File missing'],initial:1,
+    assess(n) {return [['Unchanged','The current fingerprint matches the baseline.'],['Modified','Check the change record and compare the file with its trusted copy.'],['Deleted','The expected path is absent. Check for an approved rename or removal.']][n];}
+  },
+  {
+    name:'Threat intelligence', repo:'threat-intelligence-matcher', title:'Which connection comes first?',
+    prompt:'A firewall records traffic from Laptop-01. The local watchlist contains 192.0.2.45. Compare a blocked event with a permitted one.',
+    label:'Firewall event', options:['192.0.2.45 · Allowed','192.0.2.45 · Blocked','192.0.2.50 · Allowed'], initial:0,
+    assess(n) {return [['High priority','The destination matched and the firewall allowed the connection. Check which process made it.'],['Medium priority','The destination matched, but the firewall blocked this attempt. Check for retries.'],['No match','The local list has no entry for this address. Coverage depends on the list.']][n];}
+  },
+  {
+    name:'Privilege changes', repo:'privilege-change-detector', title:'Was admin access approved?',
+    prompt:'An operator adds a user to the Administrators group. This example uses Brisbane business hours of 8 am to 6 pm on weekdays.',
+    label:'Change record', options:['No matching ticket','Valid ticket · Tuesday 2 am','Valid ticket · Tuesday 10 am'],initial:0,
+    assess(n) {return [['High priority','Confirm the actor, member, host and group with the system owner.'],['Review','The approval matches but the event occurred outside business hours.'],['Informational','The ticket matches and the change occurred within business hours.']][n];}
+  },
+  {
+    name:'Account audit', repo:'inactive-account-auditor', title:'When does an admin become inactive?',
+    prompt:'This enabled administrator belongs to a current employee with MFA enrolled. The last successful sign-in was 108 days ago.',
+    label:'Inactive after', range:[30,180,90],unit:' days',
+    assess(n) {return n<108?['High priority','The gap exceeds the policy by '+(108-n)+' days. Confirm the owner still needs privileged access.']:['Within the limit','The rule triggers only when the gap is longer than the selected limit.'];}
+  }
+];
+const el = id=>document.getElementById(id);
+function chooseTool(index){
+  const tool=tools[index], panel=el('control');
+  Array.from(el('choices').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',i===index));
+  el('source').href='https://github.com/JasperC8/'+tool.repo;
+  el('source').setAttribute('aria-label','View '+tool.name+' on GitHub');
+  el('labtitle').textContent=tool.title;
+  el('question').textContent=tool.prompt;
+  const label=document.createElement('label'), field=document.createElement(tool.range?'input':'select');
+  label.textContent=tool.label;
+  label.htmlFor=field.id='scenario';
+  const value=document.createElement('output');
+  if(tool.range){
+    field.type='range';
+    field.min=tool.range[0]; field.max=tool.range[1]; field.value=tool.range[2];
+    label.append(value);
+    panel.replaceChildren(label,field);
+  }else{
+    tool.options.forEach((s,i)=>field.add(new Option(s,i)));
+    field.value=tool.initial;
+    label.append(field);
+    panel.replaceChildren(label);
+  }
+  function update(){
+    value.textContent=field.value+(tool.unit||'');
+    const [heading,explanation]=tool.assess(Number(field.value));
+    const title=document.createElement('strong'), detail=document.createElement('p');
+    title.textContent=heading;
+    detail.textContent=explanation;
+    el('result').replaceChildren(title,detail);
+  }
+  field.addEventListener('input',update);
+  field.addEventListener('change',update);
+  update();
+}
+tools.forEach((t,i)=>{
+  const b=document.createElement('button'), num=document.createElement('span');
+  num.textContent='0'+(i+1);
+  b.append(num,t.name);
+  b.onclick=()=>chooseTool(i);
+  el('choices').append(b);
+});
+chooseTool(0);
+const menu=document.querySelector('.menu');
+function showMenu(open){
+  el('menu').classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',open);
+}
+menu.onclick=()=>showMenu(menu.getAttribute('aria-expanded')!=='true');
+document.addEventListener('click',e=>{if(!menu.contains(e.target))showMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')showMenu(false)});
+document.querySelectorAll('[data-open]').forEach(btn=>btn.onclick=()=>{
+  const modal=el(btn.dataset.open);modal.showModal();modal.scrollTop=0;
+});
+document.querySelectorAll('dialog').forEach(d=>{
+  d.querySelector('.close').onclick=()=>d.close();
+  d.onclick=e=>{
+    if(e.target!==d)return;
+    const r=d.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
+  };
+});
+el('print').onclick=()=>window.print();
+// A moving score of layered curves, drawn locally at up to 30 frames per second.
+(function signal(){
+  const canvas=el('wave'), ctx=canvas.getContext('2d'), toggle=el('motion');
+  if(!ctx)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let W,H,t=0,last=0,frame,playing=!reduce.matches,visible=true;
+  const tau=Math.PI*2;
+  const stars=Array.from({length:170},(_,n)=>[.05+.95*((n*.618033)%1),.055+.89*((n*.713412)%1),n%17===0?1.5:.65]);
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const narrow=innerWidth<=760;
+    const cx=narrow ? .52:.574;
+    const mid=narrow ? .50:.48;
+    ctx.globalAlpha=1;
+    ctx.lineWidth=1;
+    ctx.fillStyle='#a4caff';
+    for(const [x,y,r] of stars){
+      ctx.globalAlpha=.24+.22*Math.sin(x*100+t*.8+y*30);
+      ctx.beginPath();ctx.arc(x*W,y*H,r,0,tau);ctx.fill();
+    }
+    const halo=ctx.createRadialGradient(cx*W,mid*H,0,cx*W,mid*H,W*.45);
+    halo.addColorStop(0,'#155bec55');halo.addColorStop(.65,'#154fe919');halo.addColorStop(1,'#194eba00');
+    ctx.globalAlpha=1;ctx.fillStyle=halo;ctx.fillRect(0,0,W,H);
+    const rows=narrow?72:102,cols=Math.round(Math.min(400,W/2.6));
+    const g=ctx.createLinearGradient(0,0,W,0);
+    g.addColorStop(0,'#375de9');g.addColorStop(.28,'#427dff');g.addColorStop(.44,'#85c7ff');
+    g.addColorStop(.59,'#c0eaff');g.addColorStop(.71,'#76aaff');g.addColorStop(.87,'#477eff');g.addColorStop(1,'#746aff');
+    const peak=(x,w)=>Math.exp(-x*x/(w*w));
+    function y(x,z){
+      const a=x-cx;
+      const shift=.08*Math.sin(4.9*z+t*.39)+.025*Math.cos(7*z-t*.5);
+      const envelope=peak(a,.37);
+      const ridge=peak(a-shift,.138+.042*Math.cos(z*5+t*.5));
+      return H*(mid+(z-.5)*.37
+        -(.28+.065*Math.sin(z*6+t*.4))*ridge
+        +envelope*(.112*Math.cos(14*a-6*z+t*.46)
+        +.053*Math.sin(24*a+7*z-t*.41)+.038*Math.cos(8*a+z*11+t*.21))
+        +.054*Math.sin(x*10+z*5+t*.32));
+    }
+    ctx.globalCompositeOperation='lighter';
+    ctx.lineWidth=narrow ? .73:.91;
+    for(let j=0;j<=rows;j++){
+      const z=j/rows;
+      ctx.globalAlpha=.115+.36*peak(z-.41,.34)+.09*Math.sin(z*12+t*.45);
+      ctx.beginPath();
+      for(let k=0;k<=cols;k++){
+        const x=k/cols;
+        ctx.lineTo(x*W,y(x,z));
+      }
+      ctx.strokeStyle=g;ctx.stroke();
+    }
+    ctx.fillStyle='#c3eeff';
+    for(let j=0;j<36;j++){
+      const z=j/35;
+      for(let k=0;k<74;k++){
+        const x=(k+.5)/74;
+        const dot=.88+.47*Math.sin(1.7*k+2.2*j+t*.7);
+        ctx.globalAlpha=.46*peak(x-cx,.34)*peak(z-.38,.54);
+        ctx.fillRect(x*W,y(x,z),dot,dot);
+      }
+    }
+    for(let k=0;k<10;k++){
+      const z=.09+.086*k, x=.16+((k*.317+t*.028)%.8), pos=y(x,z);
+      ctx.globalAlpha=.68*peak(x-cx,.29);
+      ctx.beginPath();ctx.arc(x*W,pos,2,0,tau);ctx.fill();
+      ctx.strokeStyle='#71baff';ctx.beginPath();ctx.arc(x*W,pos,5,0,tau);ctx.stroke();
+    }
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  }
+  function resize(){
+    const d=Math.min(devicePixelRatio||1,1.75);
+    W=canvas.clientWidth;H=canvas.clientHeight;
+    canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);
+    ctx.setTransform(d,0,0,d,0,0);draw();
+  }
+  function tick(now){
+    if(now-last>=33){t+=Math.min((now-last)/1000,.068);last=now;draw()}
+    frame=requestAnimationFrame(tick);
+  }
+  function sync(){
+    cancelAnimationFrame(frame);
+    if(playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick);
+    const label=(playing?'Pause':'Play')+' animation';
+    toggle.title=label;toggle.setAttribute('aria-label',label);
+    toggle.querySelector('path').setAttribute('d',playing?'M8 5v14M16 5v14':'M7 4v16l12-8z');
+  }
+  toggle.onclick=()=>{playing=!playing;sync()};
+  toggle.hidden=false;
+  reduce.addEventListener('change',()=>{playing=!reduce.matches;sync()});
+  document.addEventListener('visibilitychange',sync);
+  window.addEventListener('resize',resize);
+  resize();sync();
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(canvas);
+  }
+})();
+</script>
+</body>
+</html>
